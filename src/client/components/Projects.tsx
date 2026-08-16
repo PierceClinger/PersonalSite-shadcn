@@ -9,7 +9,7 @@ import {
 } from "./ui/item"
 import { Badge } from './ui/badge'
 import './Projects.css'
-import { PiggyBankIcon, CircleDollarSignIcon, MessageSquare, ChevronsUpDown, EarthIcon, NewspaperIcon } from 'lucide-react'
+import { PiggyBankIcon, CircleDollarSignIcon, MessageSquare, ChevronsUpDown, EarthIcon, NewspaperIcon, ShieldCheckIcon, BrainIcon, NetworkIcon } from 'lucide-react'
 import { Collapsible } from '@radix-ui/react-collapsible'
 import { Button } from './ui/button'
 import { CollapsibleContent, CollapsibleTrigger } from './ui/collapsible'
@@ -19,23 +19,23 @@ function Projects() {
 
     const projects = [
         {
+            icon: <ShieldCheckIcon />,
+            name: "Self-Hosted App Platform",
+            description: "Self-hosted application platform with a full user security layer, checking authentication and authorization against data stored in MongoDB. Includes an admin panel for viewing Docker container logs.",
+            skills: ["Node.js", "MongoDB", "Docker"]
+        },
+        {
+            icon: <BrainIcon />,
+            name: "Local LLM Server",
+            description: "Server hosting a local LLM via Ollama, used through the platform's AI console for single prompts, memory-aware chat, and a full RAG implementation backed by a Qdrant vector database.",
+            skills: ["Ollama", "Qdrant", "RAG"]
+        },
+        {
             icon: <PiggyBankIcon />,
             name: "Budget App",
             description: "Finacial tracking application with in-depth reporting and data visualization.",
             skills: ["Vue", "Vuetify", "Node.js", "TypeScript", "MongoDB"]
-        },
-        {
-            icon: <CircleDollarSignIcon />,
-            name: "Coin Trader",
-            description: "Cryptocurreny paper trading simulator with real-time market data and portfolio management.",
-            skills: ["Django", "JavaScript", "Python", "Coinbase API", "HTML/CSS"]
-        },
-        {
-            icon: <MessageSquare />,
-            name: "OpenAI Chatbot",
-            description: "AI-powered chatbot using OpenAI's API with conversational memory and context awareness.",
-            skills: ["Flask", "Python", "OpenAI API", "HTML/CSS" ]
-        },
+        }
     ]
 
     const projectsCollapsed = [
@@ -50,6 +50,18 @@ function Projects() {
             name: "News Article Classifier",
             description: "Trained Lora adapter for classifying news articles into categories using a AGNews dataset.",
             skills: ["Python", "Transformers", "PyTorch", "Hugging Face"]
+        },
+                {
+            icon: <CircleDollarSignIcon />,
+            name: "Coin Trader",
+            description: "Cryptocurreny paper trading simulator with real-time market data and portfolio management.",
+            skills: ["Django", "JavaScript", "Python", "Coinbase API", "HTML/CSS"]
+        },
+        {
+            icon: <MessageSquare />,
+            name: "OpenAI Chatbot",
+            description: "AI-powered chatbot using OpenAI's API with conversational memory and context awareness.",
+            skills: ["Flask", "Python", "OpenAI API", "HTML/CSS" ]
         },
     ]
 

@@ -1,0 +1,22 @@
+# Runs the personal site behind the Cloudflare Tunnel already configured on this host
+# (see /etc/systemd/system/cloudflared.service and ../platform/ops/DEPLOYMENT.md for the
+# same pattern used there). Bound to 127.0.0.1 only, not 0.0.0.0 — cloudflared reaches it
+# over loopback via a Public Hostname entry in the Cloudflare Zero Trust dashboard, and
+# nothing else on the LAN or internet should be able to hit this port directly.
+#
+# One-time manual step (Cloudflare dashboard, Networks -> Tunnels -> your tunnel ->
+# Public Hostname): add
+#   www.pierceclinger.com   -> HTTP://localhost:5000
+#   pierceclinger.com       -> HTTP://localhost:5000
+# (both pointing at plain HTTP — Cloudflare's edge terminates TLS for the browser, the
+# tunnel-to-container hop stays on loopback.)
+#
+# .env supplies PORT, EMAIL_USER, EMAIL_PASS (used by the /api/email contact form route).
+services:
+  personal-site:
+    build: .
+    env_file:
+      - .env
+    ports:
+      - "127.0.0.1:5000:5000"
+    restart: unless-stopped
