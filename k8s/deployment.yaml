@@ -1,0 +1,54 @@
+# Deployed with: kubectl apply -f k8s/deployment.yaml
+#
+# personal-site-env (EMAIL_USER/EMAIL_PASS for the /api/email contact form) is a one-time
+# manual step, not created by this file - there's no automated deploy flow for this repo
+# the way the platform repo's developer-console has:
+#   kubectl create secret generic personal-site-env -n home --from-env-file=.env
+#
+# hostPort 5000 (loopback only) is the exact address cloudflared's existing Public Hostname
+# entries for pierceclinger.com/www.pierceclinger.com already point at - no dashboard change
+# needed when this moved from a docker container to a pod.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: personal-site
+  namespace: home
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: personal-site
+  template:
+    metadata:
+      labels:
+        app: personal-site
+    spec:
+      containers:
+        - name: personal-site
+          image: localhost:5050/personal-site:latest
+          imagePullPolicy: Always
+          envFrom:
+            - secretRef:
+                name: personal-site-env
+          ports:
+            - containerPort: 5000
+              hostPort: 5000
+              hostIP: 127.0.0.1
+          readinessProbe:
+            tcpSocket:
+              port: 5000
+            initialDelaySeconds: 3
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: personal-site
+  namespace: home
+spec:
+  selector:
+    app: personal-site
+  ports:
+    - port: 5000
+      targetPort: 5000

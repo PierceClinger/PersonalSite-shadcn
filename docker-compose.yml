@@ -1,5 +1,10 @@
-# Runs the personal site behind the Cloudflare Tunnel already configured on this host
-# (see /etc/systemd/system/cloudflared.service and ../platform/ops/DEPLOYMENT.md for the
+# No longer the live deployment - personal-site now runs as a k8s pod (see
+# k8s/deployment.yaml), same loopback-only :5000 cloudflared already points at. Kept for
+# reference only; running `docker compose up` here would conflict with the k8s pod (both
+# bind host port 5000).
+#
+# Runs behind the Cloudflare Tunnel already configured on this host (see
+# /etc/systemd/system/cloudflared.service and ../platform/ops/DEPLOYMENT.md for the
 # same pattern used there). Bound to 127.0.0.1 only, not 0.0.0.0 — cloudflared reaches it
 # over loopback via a Public Hostname entry in the Cloudflare Zero Trust dashboard, and
 # nothing else on the LAN or internet should be able to hit this port directly.
