@@ -1,18 +1,17 @@
-import { useState } from 'react'
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import Landing from './components/Landing'
 import Skills from './components/Skills'
 import './App.css'
 import Description from './components/Description'
 import Projects from './components/Projects'
 import Quote from './components/Quote'
-import ContactForm from './components/ContactForm'
-import Footer from './components/Footer'
-import SkillsRadar from './components/SkillsRadar'
 import ContactFormAlt from './components/ContactFormAlt'
+import Footer from './components/Footer'
+import Nav from './components/Nav'
+import BlogList from './components/blog/BlogList'
+import BlogPost from './components/blog/BlogPost'
 
-function App() {
-  const [count, setCount] = useState(0)
-
+function Home() {
   return (
     <>
         <Landing />
@@ -21,11 +20,23 @@ function App() {
         <Quote />
         <Projects />
         <div className='flex flex-col lg:flex-row gap-6 mb-10 px-5'>
-            {/* <SkillsRadar /> */}
             <ContactFormAlt />
         </div>
-        <Footer />
     </>
+  )
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+        <Nav />
+        <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/blog" element={<BlogList />} />
+            <Route path="/blog/:slug" element={<BlogPost />} />
+        </Routes>
+        <Footer />
+    </BrowserRouter>
   )
 }
 

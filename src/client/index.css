@@ -64,3 +64,17 @@
     @apply bg-background text-foreground;
   }
 }
+
+/* Renders blog-manager's Tiptap HTML output (see BlogPost.tsx) */
+.blog-content h1 { @apply mt-6 mb-2 text-3xl font-bold; }
+.blog-content h2 { @apply mt-6 mb-2 text-2xl font-bold; }
+.blog-content h3 { @apply mt-4 mb-2 text-xl font-semibold; }
+.blog-content p { @apply my-3; }
+.blog-content ul { @apply my-3 list-disc pl-6; }
+.blog-content ol { @apply my-3 list-decimal pl-6; }
+.blog-content blockquote { @apply border-l-2 border-border pl-3 italic text-muted-foreground; }
+.blog-content code { @apply rounded bg-muted px-1 py-0.5 font-mono text-sm; }
+.blog-content pre { @apply rounded-lg bg-muted p-3 font-mono text-sm; }
+.blog-content pre code { @apply bg-transparent p-0; }
+.blog-content a { @apply text-primary underline; }
+.blog-content img { @apply my-3 max-w-full rounded-lg; }

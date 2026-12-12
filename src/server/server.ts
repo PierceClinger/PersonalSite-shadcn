@@ -44,4 +44,13 @@ app.post("/api/email", async (req, res) => {
     }
 });
 
+// Serves the SPA shell for client-side routes like /blog and /blog/:slug so a hard
+// refresh (or a direct link) doesn't 404 — express.static above already claimed any
+// request that matched a real file, so anything still unhandled here is a route react-router
+// owns. Express 5 dropped bare '*' wildcard routes, so this is an unconditional terminal
+// middleware instead of a path pattern.
+app.use((req, res) => {
+    res.sendFile(path.join(__dirname, '../client/index.html'));
+});
+
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
