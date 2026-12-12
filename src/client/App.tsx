@@ -7,7 +7,6 @@ import Projects from './components/Projects'
 import Quote from './components/Quote'
 import ContactFormAlt from './components/ContactFormAlt'
 import Footer from './components/Footer'
-import Nav from './components/Nav'
 import BlogList from './components/blog/BlogList'
 import BlogPost from './components/blog/BlogPost'
 
@@ -29,7 +28,6 @@ function Home() {
 function App() {
   return (
     <BrowserRouter>
-        <Nav />
         <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/blog" element={<BlogList />} />
